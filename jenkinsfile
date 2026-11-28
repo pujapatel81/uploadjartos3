@@ -18,7 +18,7 @@ pipeline {
         }
         stage('upload jar to s3') {
             steps {
-                sh 'aws s3 cp target/*.jar  s3://${S3-BUCKET}/${APP_NAME}/'
+                sh 'aws s3 cp target/*.jar  s3://${S3_BUCKET}/${APP_NAME}/'
             }
         }
     }
