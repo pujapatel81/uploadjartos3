@@ -1,19 +1,24 @@
 pipeline {
     agent any
+    environment {
+        AWS_REGION = 'ap-northeast-3'
+        S3_BUCKET = 'bucket-by-pooja45'
+        APP_NAME = 'self-calculator'
+    }
     stages {
-        stage('cloning the code') {
+        stage('checkout') {
             steps {
                 git branch: 'main', url: 'https://github.com/pujapatel81/self-calculator.git'
             }
         }
-        stage('build application') {
+        stage('build') {
             steps {
                 sh 'mvn clean package -DskipTests'
             }
         }
-        stage('deploy') {
+        stage('upload jar to s3') {
             steps {
-                echo 'deployying'
+                sh 'aws s3 cp target/*.jar  s3://${S3-BUCKET}/${APP_NAME}/'
             }
         }
     }
